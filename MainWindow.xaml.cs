@@ -1,3 +1,15 @@
+// TurboKey - system-wide autofire for keys, mouse buttons and controllers.
+// Copyright (C) 2026 Sara Drew (jadekitten)
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This program is free software: you can redistribute it and/or modify it under the terms of the
+// GNU General Public License as published by the Free Software Foundation, either version 3 of the
+// License, or (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+// even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+// General Public License (LICENSE file) for more details, or <https://www.gnu.org/licenses/>.
+
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -80,7 +92,7 @@ namespace TurboKey
             {
                 _helpReady = true;
                 var v = typeof(MainWindow).Assembly.GetName().Version;
-                HelpVersion.Text = $"TurboKey {v.Major}.{v.Minor}.{v.Build} by Sara Drew (jadekitten) · Open source (MIT) · Hover over anything in TurboKey for a tooltip that explains it. Press F1 to come back here.";
+                HelpVersion.Text = $"TurboKey {v.Major}.{v.Minor}.{v.Build} by Sara Drew (jadekitten) · Free software under the GPL-3.0, with no warranty (see About & license) · Hover over anything in TurboKey for a tooltip that explains it. Press F1 to come back here.";
                 HelpTopics.ItemsSource = HelpContent.Topics;
             }
             _vm.ShowHelp = true;
@@ -119,6 +131,7 @@ namespace TurboKey
                 else if (Regex.Match(l, @"^(\d+)\.\s+(.*)$") is var m && m.Success) HelpBody.Children.Add(ListRow(m.Groups[1].Value, m.Groups[2].Value, true));
                 else if (l.StartsWith("$ ")) HelpBody.Children.Add(CodeBox(l.Substring(2)));
                 else if (l.StartsWith("! ")) HelpBody.Children.Add(TipBox(l.Substring(2)));
+                else if (l == "@license") HelpBody.Children.Add(LicenseBox());
                 else { var p = Rich(l); p.Margin = new Thickness(0, 0, 0, 10); HelpBody.Children.Add(p); }
             }
         }
@@ -196,6 +209,32 @@ namespace TurboKey
             g.Children.Add(tb); g.Children.Add(copy);
             border.Child = g;
             return border;
+        }
+
+        /// <summary>The full GPL text (embedded from LICENSE), revealed on demand.</summary>
+        static FrameworkElement LicenseBox()
+        {
+            string text;
+            using (var s = typeof(MainWindow).Assembly.GetManifestResourceStream("TurboKey.LICENSE"))
+            using (var r = new System.IO.StreamReader(s)) text = r.ReadToEnd();
+            var panel = new StackPanel { Margin = new Thickness(0, 4, 0, 10) };
+            var btn = new Button { Content = "Show the full GNU General Public License v3", HorizontalAlignment = HorizontalAlignment.Left,
+                                   ToolTip = "Show or hide the complete license text included with TurboKey" };
+            btn.SetResourceReference(StyleProperty, "BtnBase");
+            var box = new TextBox
+            {
+                Text = text, IsReadOnly = true, TextWrapping = TextWrapping.NoWrap, MaxHeight = 420, Margin = new Thickness(0, 10, 0, 0),
+                FontFamily = new FontFamily("Cascadia Mono, Consolas"), FontSize = 11.5, Visibility = Visibility.Collapsed,
+                VerticalScrollBarVisibility = ScrollBarVisibility.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Auto,
+            };
+            btn.Click += (s, e) =>
+            {
+                bool show = box.Visibility != Visibility.Visible;
+                box.Visibility = show ? Visibility.Visible : Visibility.Collapsed;
+                btn.Content = show ? "Hide the license text" : "Show the full GNU General Public License v3";
+            };
+            panel.Children.Add(btn); panel.Children.Add(box);
+            return panel;
         }
 
         static FrameworkElement TipBox(string text)

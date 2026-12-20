@@ -10,13 +10,18 @@
     <AssemblyName>TurboKey</AssemblyName>
     <RootNamespace>TurboKey</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.1.0</Version>
+    <Version>1.1.1</Version>
     <Product>TurboKey</Product>
     <Authors>Sara Drew (jadekitten)</Authors>
     <Company>Sara Drew (jadekitten)</Company>
-    <Copyright>© 2026 Sara Drew (jadekitten)</Copyright>
+    <Copyright>© 2026 Sara Drew (jadekitten). Licensed under GPL-3.0-or-later.</Copyright>
     <Description>System-wide autofire / turbo for keys, mouse buttons and controllers</Description>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Full license text, shown in Help → About & license -->
+    <EmbeddedResource Include="LICENSE" LogicalName="TurboKey.LICENSE" />
+  </ItemGroup>
 
   <ItemGroup>
     <!-- Optional virtual Xbox 360 pad (needs the ViGEmBus driver installed to be used) -->

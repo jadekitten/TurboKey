@@ -1,3 +1,15 @@
+// TurboKey - system-wide autofire for keys, mouse buttons and controllers.
+// Copyright (C) 2026 Sara Drew (jadekitten)
+// SPDX-License-Identifier: GPL-3.0-or-later
+//
+// This program is free software: you can redistribute it and/or modify it under the terms of the
+// GNU General Public License as published by the Free Software Foundation, either version 3 of the
+// License, or (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+// even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+// General Public License (LICENSE file) for more details, or <https://www.gnu.org/licenses/>.
+
 using System.Collections.Generic;
 
 namespace TurboKey
@@ -12,6 +24,9 @@ namespace TurboKey
         /// "! " tip box, anything else a paragraph. Inline **bold** and `code` are supported.
         /// </summary>
         public string Body { get; set; }
+
+        /// <summary>Also what screen readers announce for the topic list.</summary>
+        public override string ToString() => Title;
     }
 
     /// <summary>All in-app help. Keep in sync with README.md.</summary>
@@ -253,13 +268,18 @@ It’s in the tray (click the ^ arrow next to the clock). Right-click the lightn
 " },
 
             new HelpTopic { Id = "about", Title = "About & license", Glyph = "\uE946", Body = @"
-**TurboKey** is created by **Sara Drew** (jadekitten) and is **free, open-source software** under the **MIT License**.
-- You may use, copy, modify and share it — including in your own projects — as long as the copyright notice and license text are kept.
-- It comes with no warranty.
+**TurboKey** — Copyright (C) 2026 **Sara Drew** (jadekitten).
+TurboKey is **free software**: you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation, either **version 3** of the License, or (at your option) any later version.
+! TurboKey is distributed in the hope that it will be useful, but **WITHOUT ANY WARRANTY**; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+## What that means
+- You may use, study, share and modify TurboKey, for any purpose.
+- If you give TurboKey or a modified version to others, it must stay under the GPL and you must make its complete source code available.
+## The license
+@license
 - Source code, releases, documentation and the full license: `github.com/jadekitten/TurboKey`
 - Bug reports, ideas and pull requests are welcome there (see CONTRIBUTING.md).
 ## Third-party components
-- **Nefarius.ViGEm.Client** (MIT) is built in for the virtual controller.
+- **Nefarius.ViGEm.Client** (MIT, GPL-compatible) is built in for the virtual controller.
 - **ViGEmBus**, **HidHide** and **DsHidMini** by Nefarius are separate optional downloads with their own licenses.
 " },
             new HelpTopic { Id = "remove", Title = "Uninstalling", Glyph = "\uE74D", Body = @"

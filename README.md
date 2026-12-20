@@ -1,6 +1,6 @@
 # TurboKey
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-7C5CFF.svg)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/jadekitten/TurboKey?color=7C5CFF)](https://github.com/jadekitten/TurboKey/releases/latest)
+[![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-7C5CFF.svg)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/jadekitten/TurboKey?color=7C5CFF)](https://github.com/jadekitten/TurboKey/releases/latest)
 
 **System-wide autofire / turbo for any key, mouse button or controller button — on Windows.**
 
@@ -58,6 +58,7 @@ Hold a key (or tap it once) and TurboKey presses it for you many times a second.
 | **Dark & light** | Dark, light, or follow Windows. |
 | **Built-in help** | A searchable Help page (F1) and context-sensitive tooltips on every control. |
 | **Private** | No network access, no telemetry, nothing typed is ever stored. |
+| **Free software** | GPL-3.0-or-later — free to use, study, share and modify. |
 
 ## Requirements
 
@@ -331,11 +332,30 @@ TurboKey is open source and contributions are welcome — bug reports, ideas, do
 
 ## License
 
-TurboKey is free and open-source software under the [MIT License](LICENSE): you may use, copy, modify and redistribute it, including in other projects, as long as the copyright notice and license are kept.
+TurboKey is free and open-source software under the [GNU General Public License v3.0 or later](LICENSE) (GPL-3.0-or-later).
+
+- You may use, study, share and modify TurboKey.
+- If you distribute TurboKey or a modified version, you must do so under the same license and make the complete source code available — derived versions stay open source too.
+- TurboKey comes with **no warranty**.
+
+```
+TurboKey - system-wide autofire for keys, mouse buttons and controllers.
+Copyright (C) 2026 Sara Drew (jadekitten)
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License as published by the Free Software Foundation, either version 3 of the
+License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License for more details.
+```
+
+The full license text is in [LICENSE](LICENSE) and inside the app (Help → About & license).
 
 Third-party components:
 
-- [Nefarius.ViGEm.Client](https://github.com/ViGEm/ViGEm.NET) (MIT) is bundled for the virtual controller.
+- [Nefarius.ViGEm.Client](https://github.com/ViGEm/ViGEm.NET) (MIT, compatible with the GPL) is bundled for the virtual controller.
 - [ViGEmBus](https://github.com/nefarius/ViGEmBus), [HidHide](https://github.com/nefarius/HidHide) and [DsHidMini](https://github.com/nefarius/DsHidMini) are separate, optional downloads by Nefarius under their own licenses; they are not included.
 
 ## Author

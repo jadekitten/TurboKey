@@ -1,6 +1,6 @@
 # Contributing to TurboKey
 
-Thanks for helping! TurboKey is MIT-licensed; by contributing you agree your contribution is released under the same [license](LICENSE).
+Thanks for helping! TurboKey is licensed under the [GNU GPL v3.0 or later](LICENSE); by contributing you agree your contribution is released under the same license. New source files should start with the same copyright and `SPDX-License-Identifier: GPL-3.0-or-later` header as the existing ones.
 
 ## Reporting bugs and ideas
 
