@@ -33,6 +33,7 @@ namespace TurboKey
         /// <summary>Optional tip jar for people who want to thank the author. Opened only when the user clicks.</summary>
         public const string Donate = "https://ko-fi.com/saradrew847";
         public const string Repo = "https://github.com/jadekitten/TurboKey";
+        public const string Website = "https://able-ware.com";
 
         public static void Open(string url)
         {

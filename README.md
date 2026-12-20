@@ -1,8 +1,8 @@
 <p>
-  <picture>
+  <a href="https://able-ware.com"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/brand/able-ware-logo-dark.svg">
     <img src="docs/brand/able-ware-logo.svg" alt="Able-Ware" height="56">
-  </picture>
+  </picture></a>
 </p>
 
 # TurboKey
@@ -387,4 +387,4 @@ Third-party components:
 
 TurboKey is created and maintained by **Sara Drew** ([@jadekitten](https://github.com/jadekitten)).
 
-TurboKey is an **Able-Ware** product — Sara's line of accessible software. Also from Able-Ware: [KeyGrip](https://github.com/jadekitten/keygrip), which turns keyboard keys into an Xbox 360 controller. The Able-Ware logo and brand files are in [docs/brand](docs/brand); the wheelchair figure is the International Symbol of Access, redrawn for this logo.
+TurboKey is an **Able-Ware** product — Sara's line of accessible software ([able-ware.com](https://able-ware.com)). Also from Able-Ware: [KeyGrip](https://github.com/jadekitten/keygrip), which turns keyboard keys into an Xbox 360 controller. The Able-Ware logo and brand files are in [docs/brand](docs/brand); the wheelchair figure is the International Symbol of Access, redrawn for this logo.

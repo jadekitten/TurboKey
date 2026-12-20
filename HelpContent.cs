@@ -276,7 +276,8 @@ It’s in the tray (click the ^ arrow next to the clock). Right-click the lightn
 
             new HelpTopic { Id = "about", Title = "About & license", Glyph = "\uE946", Body = @"
 @brand
-**TurboKey** is part of **Able-Ware**, Sara Drew's line of accessible software. Its sister app **KeyGrip** turns keyboard keys into an Xbox 360 controller (`github.com/jadekitten/keygrip`).
+**TurboKey** is part of **Able-Ware**, Sara Drew's line of accessible software. Its sister app **KeyGrip** turns keyboard keys into an Xbox 360 controller (`github.com/jadekitten/keygrip`). Both are on the Able-Ware website: `able-ware.com`.
+@website
 **TurboKey** — Copyright (C) 2026 **Sara Drew** (jadekitten).
 TurboKey is **free software**: you can redistribute it and/or modify it under the terms of the **GNU General Public License** as published by the Free Software Foundation, either **version 3** of the License, or (at your option) any later version.
 ! TurboKey is distributed in the hope that it will be useful, but **WITHOUT ANY WARRANTY**; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.

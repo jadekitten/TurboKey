@@ -145,6 +145,7 @@ namespace TurboKey
                 else if (l == "@license") HelpBody.Children.Add(LicenseBox());
                 else if (l == "@donate") HelpBody.Children.Add(DonateButton());
                 else if (l == "@brand") HelpBody.Children.Add(BrandLogo());
+                else if (l == "@website") HelpBody.Children.Add(WebsiteButton());
                 else { var p = Rich(l); p.Margin = new Thickness(0, 0, 0, 10); HelpBody.Children.Add(p); }
             }
         }
@@ -239,6 +240,15 @@ namespace TurboKey
             return img;
         }
 
+        static FrameworkElement WebsiteButton()
+        {
+            var btn = new Button { Content = "Visit able-ware.com", HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 2, 0, 10),
+                                   Padding = new Thickness(14, 8, 14, 8), ToolTip = "Opens the Able-Ware website in your web browser." };
+            btn.SetResourceReference(StyleProperty, "BtnBase");
+            btn.Click += (s, e) => Links.Open(Links.Website);
+            return btn;
+        }
+
         static FrameworkElement DonateButton()
         {
             var btn = new Button { Content = "☕  Support TurboKey on Ko-fi", HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 2, 0, 10),
@@ -294,6 +304,7 @@ namespace TurboKey
         void RestartAdmin_Click(object s, RoutedEventArgs e) { _vm.SaveNow(); App.RestartElevated(); }
 
         void Donate_Click(object s, RoutedEventArgs e) => Links.Open(Links.Donate);
+        void Website_Click(object s, RoutedEventArgs e) => Links.Open(Links.Website);
 
         void Uninstall_Click(object s, RoutedEventArgs e)
         {
