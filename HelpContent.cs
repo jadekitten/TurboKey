@@ -112,9 +112,16 @@ Xbox 360/One/Series pads and anything that pretends to be one. All 16 inputs wor
 ## DirectInput pads
 Older or generic gamepads, arcade sticks and wheels — up to 32 buttons, shown as “Button 1”, “Button 2”…
 ## PlayStation and other pads
-- **DualShock 3 (PS3):** install DsHidMini and use its XInput mode. TurboKey then sees it as an XInput pad.
+- **DualShock 3 (PS3):** install DsHidMini (Settings → Optional drivers → Install) and use its XInput mode. TurboKey then sees it as an XInput pad.
 - **DualShock 4 / DualSense:** DS4Windows or Steam Input can present them as XInput pads.
 - Pads that appear through both systems (Xbox pads, DsHidMini) are detected and counted **once**.
+## Optional drivers
+**Settings → Optional drivers** shows whether **ViGEmBus**, **HidHide** and **DsHidMini** are installed, with an **Install** button for each one that is missing.
+1. Click **Install**. TurboKey shows the package name, publisher and license, and nothing is downloaded unless you click **Yes**.
+2. TurboKey runs **Windows Package Manager (winget)**, which downloads the official installer from the publisher. Approve the Windows administrator prompt.
+3. When it finishes, the status updates. Restart Windows if TurboKey says so.
+- winget comes with Windows 10/11 (the “App Installer” app). If it is missing, TurboKey shows where to download the driver yourself.
+- To remove a driver later, use Windows **Settings → Apps**.
 ## Two ways to use a controller
 - **Controller button → key or mouse:** works with no extra drivers. Set the card’s output to a key, e.g. hold **✕** to rapid-fire **Space**. The game still receives the normal button press too.
 - **Controller button → controller button:** true pad turbo, the game sees the button itself pulse. Needs the **Virtual Xbox controller** (next topic).
@@ -124,7 +131,7 @@ Older or generic gamepads, arcade sticks and wheels — up to 32 buttons, shown 
             new HelpTopic { Id = "vpad", Title = "Virtual Xbox controller", Glyph = "\uE7FC", Body = @"
 For turbo on the controller itself, TurboKey creates a **virtual Xbox 360 controller** and mirrors your real pad into it — sticks, triggers and every button — with turbo applied to the buttons you chose.
 ## Setting it up
-1. Install the free **ViGEmBus** driver (by Nefarius).
+1. Install the free **ViGEmBus** driver (by Nefarius): **Settings → Optional drivers → Install**, then approve the Windows prompt.
 2. Turn on **Settings → Virtual Xbox controller**. The status should change to “Connected (player N)”.
 3. Add a turbo key, press a pad button (e.g. ✕) and leave the output on **Same** — or set the output of any input to an Xbox button.
 4. Hide your real pad from games with HidHide so they only read the virtual one (see “Hiding the real controller”).
@@ -138,7 +145,7 @@ For turbo on the controller itself, TurboKey creates a **virtual Xbox 360 contro
             new HelpTopic { Id = "hidhide", Title = "Hiding the real controller", Glyph = "\uE890", Body = @"
 With the virtual controller on, games see **two** pads: your real one (with no turbo) and the virtual one. Many games only listen to the first, so the turbo seems to do nothing. **HidHide** (free, by Nefarius) hides the real pad from games while TurboKey can still read it.
 ## One-time setup
-1. Install HidHide and restart Windows.
+1. Install HidHide (**Settings → Optional drivers → Install**) and restart Windows.
 2. Open **HidHide Configuration Client**.
 3. **Applications** tab: add **TurboKey.exe**. (TurboKey also re-adds itself every time it starts, from wherever it is.)
 4. **Devices** tab: tick your controller and tick **Enable device hiding**.
@@ -225,7 +232,7 @@ $ %APPDATA%\TurboKey\settings.json
 - **Back up / move to another PC:** copy settings.json. Close TurboKey (tray → Exit) before replacing it.
 - **Reset everything:** exit TurboKey and delete settings.json. A broken file is ignored and TurboKey starts fresh.
 ## Privacy
-TurboKey makes **no network connections** and collects nothing. It only reads input on your PC to do its job; it never records or stores what you type.
+TurboKey makes **no network connections** of its own and collects nothing. (The optional driver **Install** buttons, used only when you confirm, run Windows Package Manager, which downloads the driver from its publisher.) It only reads input on your PC to do its job; it never records or stores what you type.
 " },
 
             new HelpTopic { Id = "trouble", Title = "Troubleshooting", Glyph = "\uE9CE", Body = @"
@@ -246,7 +253,7 @@ Right-click the key cap and choose **Left Click** — a left click cancels liste
 ## Controller not detected
 Check the status bar count. PlayStation and some generic pads need a driver (e.g. DsHidMini, DS4Windows). Unplug and reconnect; TurboKey notices new pads within a few seconds.
 ## Virtual controller says Unavailable
-Install ViGEmBus and restart Windows if asked. TurboKey retries automatically.
+Install ViGEmBus (Settings → Optional drivers) and restart Windows if asked. TurboKey retries automatically.
 ## Pad turbo doesn’t reach the game
 The game is probably reading your real pad. Hide it with HidHide and keep **Hide the real controller** on.
 ## My controller vanished from games
@@ -280,14 +287,14 @@ TurboKey is **free software**: you can redistribute it and/or modify it under th
 - Bug reports, ideas and pull requests are welcome there (see CONTRIBUTING.md).
 ## Third-party components
 - **Nefarius.ViGEm.Client** (MIT, GPL-compatible) is built in for the virtual controller.
-- **ViGEmBus**, **HidHide** and **DsHidMini** by Nefarius are separate optional downloads with their own licenses.
+- **ViGEmBus** (BSD-3-Clause), **HidHide** (MIT) and **DsHidMini** (BSD-3-Clause) by Nefarius are separate optional downloads with their own licenses. TurboKey can install them for you (Settings → Optional drivers) but does not include them.
 " },
             new HelpTopic { Id = "remove", Title = "Uninstalling", Glyph = "\uE74D", Body = @"
 TurboKey is a single program file; it installs nothing. To remove it completely:
 1. In **Settings**, turn off **Start TurboKey when Windows starts** (this also removes the administrator task).
 2. Right-click the tray icon → **Exit** (this also turns HidHide hiding off).
 3. Delete TurboKey.exe and the folder **%APPDATA%\TurboKey**.
-4. Optional: uninstall **ViGEmBus** and **HidHide** from **Settings → Apps** in Windows.
+4. Optional: uninstall **ViGEmBus**, **HidHide** and **DsHidMini** from **Settings → Apps** in Windows.
 ## If TurboKey is already gone
 These commands remove what it may have left behind:
 $ reg delete ""HKCU\Software\Microsoft\Windows\CurrentVersion\Run"" /v TurboKey /f

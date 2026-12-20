@@ -121,7 +121,7 @@ namespace TurboKey
         public bool ShowSettings
         {
             get => _showSettings;
-            set { if (Set(ref _showSettings, value)) { if (value) ShowHelp = false; Raise(nameof(ShowProfiles)); } }
+            set { if (Set(ref _showSettings, value)) { if (value) { ShowHelp = false; RefreshDrivers(); } Raise(nameof(ShowProfiles)); } }
         }
         public bool ShowHelp
         {
@@ -160,6 +160,23 @@ namespace TurboKey
         }
 
         public bool HidHideInstalled => TurboKey.HidHide.Installed;
+
+        // -------- optional drivers (Install buttons run winget only after the user confirms) --------
+        public DriverItem[] DriverList { get; } = Drivers.Create();
+
+        /// <summary>Re-checks which drivers are present (they may have been installed or removed outside TurboKey).</summary>
+        public void RefreshDrivers()
+        {
+            foreach (var d in DriverList) d.Refresh();
+            Raise(nameof(HidHideInstalled)); Raise(nameof(HideTip));
+        }
+
+        /// <summary>Called after an Install finishes, so the virtual pad and hiding pick up the new driver.</summary>
+        public void DriverInstalled(DriverItem d)
+        {
+            RefreshDrivers();
+            if (d.WingetId == "Nefarius.HidHide" && TurboKey.HidHide.Installed) ApplyHiding();
+        }
         string _hideStatus = "";
         public string HideStatus { get => _hideStatus; private set { if (Set(ref _hideStatus, value)) Raise(nameof(HideTip)); } }
 
@@ -268,7 +285,7 @@ namespace TurboKey
             + $"\nVirtual Xbox controller: {VpadText}.";
         public string VpadTip => VpadText == "Off"
             ? "Off. Turn on to mirror your real controller into a virtual Xbox 360 pad with turbo applied (needs the ViGEmBus driver)."
-            : VpadText.StartsWith("Unavailable") ? $"{VpadText}.\nInstall ViGEmBus — TurboKey retries every few seconds."
+            : VpadText.StartsWith("Unavailable") ? $"{VpadText}.\nInstall ViGEmBus (Settings → Optional drivers) — TurboKey connects within a few seconds."
             : VpadText.StartsWith("Connected") ? $"{VpadText}. Games should read this pad; hide the real one with HidHide so they don't read both."
             : VpadText;
         public string HideTip => !TurboKey.HidHide.Installed

@@ -31,6 +31,17 @@ namespace TurboKey
         readonly DispatcherTimer _timer;
         TurboBinding _capturing;
 
+        /// <summary>Install button on an optional driver: confirm first, then let winget do the download/install.</summary>
+        async void InstallDriver_Click(object sender, RoutedEventArgs e)
+        {
+            if (!((sender as FrameworkElement)?.DataContext is DriverItem d) || !d.CanInstall) return;
+            if (MessageBox.Show(this, d.ConfirmText, "TurboKey — install " + d.Name, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No)
+                != MessageBoxResult.Yes) return;
+            var (ok, message) = await d.InstallAsync();
+            _vm.DriverInstalled(d);
+            MessageBox.Show(this, message, "TurboKey — " + d.Name, MessageBoxButton.OK, ok ? MessageBoxImage.Information : MessageBoxImage.Warning);
+        }
+
         public MainWindow(MainViewModel vm)
         {
             InitializeComponent();

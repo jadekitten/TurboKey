@@ -57,7 +57,7 @@ Hold a key (or tap it once) and TurboKey presses it for you many times a second.
 | **Tray app** | Runs quietly in the system tray; optional start with Windows, normally or as administrator. |
 | **Dark & light** | Dark, light, or follow Windows. |
 | **Built-in help** | A searchable Help page (F1) and context-sensitive tooltips on every control. |
-| **Private** | No network access, no telemetry, nothing typed is ever stored. |
+| **Private** | No network connections of its own, no telemetry, nothing typed is ever stored. |
 | **Free software** | GPL-3.0-or-later — free to use, study, share and modify. |
 
 ## Requirements
@@ -74,11 +74,12 @@ TurboKey is a single program file — there is no installer.
 2. Put `TurboKey.exe` anywhere you like and run it.
 3. It appears as a lightning bolt in the system tray. Closing the window keeps it running there; right-click the tray icon → **Exit** to quit.
 
-Only one copy runs at a time. ViGEmBus and HidHide can be installed with winget:
+Only one copy runs at a time. The optional controller drivers can be installed from inside TurboKey (**Settings → Optional drivers → Install**), or yourself with winget:
 
 ```powershell
 winget install --id ViGEm.ViGEmBus --exact
 winget install --id Nefarius.HidHide --exact
+winget install --id Nefarius.DsHidMini --exact
 ```
 
 ## Quick start
@@ -169,6 +170,10 @@ The status bar shows what TurboKey detected, e.g. "1 XInput · 0 DirectInput".
 - **DualShock 3 (PS3)** — install [DsHidMini](https://github.com/nefarius/DsHidMini) and use its XInput mode.
 - **DualShock 4 / DualSense** — DS4Windows or Steam Input can present them as XInput pads.
 - Pads that appear through both systems (Xbox pads, DsHidMini) are detected and counted **once**.
+
+### Optional drivers
+
+**Settings → Optional drivers** lists ViGEmBus, HidHide and DsHidMini with their status. For a missing one, click **Install**: TurboKey shows the package, publisher and license and asks you to confirm; it then runs Windows Package Manager (`winget install --id <package> --exact`), which downloads the official installer. Approve the Windows administrator prompt, and restart if asked. If winget isn't available, TurboKey points you to the download page instead. Remove drivers from Windows **Settings → Apps**.
 
 **Two ways to use a controller**
 
@@ -275,7 +280,7 @@ Settings are saved automatically, a moment after each change, to:
 - **Back up / move** — copy `settings.json` (exit TurboKey before replacing it).
 - **Reset** — exit TurboKey and delete `settings.json`. A broken file is ignored and TurboKey starts fresh.
 
-**Privacy** — TurboKey makes no network connections and collects nothing. It only reads input to do its job and never records or stores what you type.
+**Privacy** — TurboKey makes no network connections of its own and collects nothing. The optional driver **Install** buttons, used only after you confirm, run Windows Package Manager (winget), which downloads the driver from its publisher. It only reads input to do its job and never records or stores what you type.
 
 ## Troubleshooting
 
@@ -356,7 +361,7 @@ The full license text is in [LICENSE](LICENSE) and inside the app (Help → Abou
 Third-party components:
 
 - [Nefarius.ViGEm.Client](https://github.com/ViGEm/ViGEm.NET) (MIT, compatible with the GPL) is bundled for the virtual controller.
-- [ViGEmBus](https://github.com/nefarius/ViGEmBus), [HidHide](https://github.com/nefarius/HidHide) and [DsHidMini](https://github.com/nefarius/DsHidMini) are separate, optional downloads by Nefarius under their own licenses; they are not included.
+- [ViGEmBus](https://github.com/nefarius/ViGEmBus), [HidHide](https://github.com/nefarius/HidHide) and [DsHidMini](https://github.com/nefarius/DsHidMini) are separate, optional downloads by Nefarius under their own licenses (BSD-3-Clause, MIT, BSD-3-Clause); they are not included. TurboKey's Install buttons fetch them through winget only when you confirm.
 
 ## Author
 

@@ -414,6 +414,55 @@
                             </StackPanel>
                         </Border>
 
+                        <!-- optional drivers -->
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="Optional drivers" FontWeight="SemiBold" FontSize="14"/>
+                                <TextBlock Style="{StaticResource Muted}" Margin="0,3,0,10">
+                                    Free drivers by Nefarius that add controller features. Keyboard and mouse turbo don't need any of them.
+                                    Install asks you first, then uses Windows Package Manager (winget) to download the official installer.
+                                </TextBlock>
+                                <ItemsControl ItemsSource="{Binding DriverList}" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="{DynamicResource Surface2}" CornerRadius="8" Padding="12,9" Margin="0,0,0,6">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                                        <TextBlock>
+                                                            <Run Text="{Binding Name, Mode=OneWay}" FontWeight="SemiBold"/>
+                                                            <Run Text="  "/>
+                                                            <Run Text="{Binding Badge, Mode=OneWay}" FontSize="12">
+                                                                <Run.Style>
+                                                                    <Style TargetType="Run">
+                                                                        <Setter Property="Foreground" Value="{DynamicResource SubText}"/>
+                                                                        <Style.Triggers>
+                                                                            <DataTrigger Binding="{Binding Installed}" Value="True">
+                                                                                <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+                                                                            </DataTrigger>
+                                                                        </Style.Triggers>
+                                                                    </Style>
+                                                                </Run.Style>
+                                                            </Run>
+                                                        </TextBlock>
+                                                        <TextBlock Text="{Binding Purpose}" Style="{StaticResource Muted}" FontSize="12" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                                                        <TextBlock Text="{Binding Status}" FontSize="12" Foreground="{DynamicResource Accent}" Margin="0,3,0,0" TextWrapping="Wrap"
+                                                                   Visibility="{Binding Status, Converter={StaticResource HasValueVis}}"/>
+                                                    </StackPanel>
+                                                    <Button Grid.Column="1" Style="{StaticResource BtnBase}" Content="{Binding ButtonText}" Padding="16,7" VerticalAlignment="Center"
+                                                            Click="InstallDriver_Click" IsEnabled="{Binding CanInstall}" ToolTip="{Binding Tip}" ToolTipService.ShowOnDisabled="True"
+                                                            AutomationProperties.Name="{Binding Name, StringFormat=Install {0}}"
+                                                            Visibility="{Binding Installed, Converter={StaticResource InvBoolVis}}"/>
+                                                    <TextBlock Grid.Column="1" Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="15" VerticalAlignment="Center" Margin="0,0,6,0"
+                                                               Foreground="{DynamicResource Accent}" ToolTip="{Binding Tip}"
+                                                               Visibility="{Binding Installed, Converter={StaticResource BoolVis}}"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
                         <!-- behaviour -->
                         <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                             <StackPanel>
