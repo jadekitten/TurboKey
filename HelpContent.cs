@@ -252,6 +252,16 @@ It’s in the tray (click the ^ arrow next to the clock). Right-click the lightn
 - The status bar is the quickest way to see what TurboKey thinks is happening right now.
 " },
 
+            new HelpTopic { Id = "about", Title = "About & license", Glyph = "\uE946", Body = @"
+**TurboKey** is created by **Sara Drew** (jadekitten) and is **free, open-source software** under the **MIT License**.
+- You may use, copy, modify and share it — including in your own projects — as long as the copyright notice and license text are kept.
+- It comes with no warranty.
+- Source code, releases, documentation and the full license: `github.com/jadekitten/TurboKey`
+- Bug reports, ideas and pull requests are welcome there (see CONTRIBUTING.md).
+## Third-party components
+- **Nefarius.ViGEm.Client** (MIT) is built in for the virtual controller.
+- **ViGEmBus**, **HidHide** and **DsHidMini** by Nefarius are separate optional downloads with their own licenses.
+" },
             new HelpTopic { Id = "remove", Title = "Uninstalling", Glyph = "\uE74D", Body = @"
 TurboKey is a single program file; it installs nothing. To remove it completely:
 1. In **Settings**, turn off **Start TurboKey when Windows starts** (this also removes the administrator task).

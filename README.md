@@ -1,5 +1,7 @@
 # TurboKey
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-7C5CFF.svg)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/jadekitten/TurboKey?color=7C5CFF)](https://github.com/jadekitten/TurboKey/releases/latest)
+
 **System-wide autofire / turbo for any key, mouse button or controller button — on Windows.**
 
 **By Sara Drew ([jadekitten](https://github.com/jadekitten)).**
@@ -35,6 +37,8 @@ Hold a key (or tap it once) and TurboKey presses it for you many times a second.
 - [Uninstalling](#uninstalling)
 - [Building from source](#building-from-source)
 - [Fair use](#fair-use)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
@@ -320,6 +324,19 @@ Add `--self-contained true` to produce an exe that doesn't need the .NET runtime
 ## Fair use
 
 Autofire can break the rules of online and competitive games. Check a game's rules before using TurboKey with it. You use TurboKey at your own risk.
+
+## Contributing
+
+TurboKey is open source and contributions are welcome — bug reports, ideas, documentation fixes and pull requests. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+TurboKey is free and open-source software under the [MIT License](LICENSE): you may use, copy, modify and redistribute it, including in other projects, as long as the copyright notice and license are kept.
+
+Third-party components:
+
+- [Nefarius.ViGEm.Client](https://github.com/ViGEm/ViGEm.NET) (MIT) is bundled for the virtual controller.
+- [ViGEmBus](https://github.com/nefarius/ViGEmBus), [HidHide](https://github.com/nefarius/HidHide) and [DsHidMini](https://github.com/nefarius/DsHidMini) are separate, optional downloads by Nefarius under their own licenses; they are not included.
 
 ## Author
 

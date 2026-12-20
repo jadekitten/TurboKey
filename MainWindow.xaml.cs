@@ -80,7 +80,7 @@ namespace TurboKey
             {
                 _helpReady = true;
                 var v = typeof(MainWindow).Assembly.GetName().Version;
-                HelpVersion.Text = $"TurboKey {v.Major}.{v.Minor}.{v.Build} by Sara Drew (jadekitten) · Hover over anything in TurboKey for a tooltip that explains it. Press F1 to come back here.";
+                HelpVersion.Text = $"TurboKey {v.Major}.{v.Minor}.{v.Build} by Sara Drew (jadekitten) · Open source (MIT) · Hover over anything in TurboKey for a tooltip that explains it. Press F1 to come back here.";
                 HelpTopics.ItemsSource = HelpContent.Topics;
             }
             _vm.ShowHelp = true;
