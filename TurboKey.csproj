@@ -10,7 +10,7 @@
     <AssemblyName>TurboKey</AssemblyName>
     <RootNamespace>TurboKey</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.1.1</Version>
+    <Version>1.2.0</Version>
     <Product>TurboKey</Product>
     <Authors>Sara Drew (jadekitten)</Authors>
     <Company>Sara Drew (jadekitten)</Company>
