@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>TurboKey</AssemblyName>
+    <RootNamespace>TurboKey</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.1.0</Version>
+    <Product>TurboKey</Product>
+    <Description>System-wide autofire / turbo for keys, mouse buttons and controllers</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Optional virtual Xbox 360 pad (needs the ViGEmBus driver installed to be used) -->
+    <PackageReference Include="Nefarius.ViGEm.Client" Version="1.21.256" />
+  </ItemGroup>
+
+</Project>

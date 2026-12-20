@@ -1,0 +1,113 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Media;
+
+namespace TurboKey
+{
+    public sealed class PickEntry
+    {
+        public string Name { get; set; }
+        public string Process { get; set; }
+        public string Path { get; set; }
+        public string Title { get; set; }
+        public ImageSource Icon { get; set; }
+        public string ExeName => "  " + Process + ".exe";
+        public string Tip => $"{Name} — {Process}.exe\n{(string.IsNullOrEmpty(Path) ? "(file location hidden — it may run as administrator)" : Path)}\nWindow: {Title}\nDouble-click to make a profile for it.";
+
+        public static string FriendlyName(string path, string fallback)
+        {
+            try
+            {
+                if (!string.IsNullOrEmpty(path) && File.Exists(path))
+                {
+                    var v = FileVersionInfo.GetVersionInfo(path);
+                    var d = !string.IsNullOrWhiteSpace(v.FileDescription) ? v.FileDescription.Trim() : v.ProductName?.Trim();
+                    if (!string.IsNullOrWhiteSpace(d) && d.Length <= 48) return d;
+                }
+            }
+            catch { }
+            return fallback;
+        }
+    }
+
+    public partial class AppPickerWindow : Window
+    {
+        List<PickEntry> _all = new List<PickEntry>();
+        public PickEntry Result { get; private set; }
+
+        public AppPickerWindow()
+        {
+            InitializeComponent();
+            Loaded += (s, e) => { Load(); Search.Focus(); };
+            KeyDown += (s, e) => { if (e.Key == Key.Escape) Close(); };
+        }
+
+        void Load()
+        {
+            int self = Environment.ProcessId;
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            var list = new List<PickEntry>();
+            foreach (var p in System.Diagnostics.Process.GetProcesses())
+            {
+                try
+                {
+                    if (p.Id == self || p.MainWindowHandle == IntPtr.Zero || string.IsNullOrWhiteSpace(p.MainWindowTitle)) continue;
+                    string name = p.ProcessName;
+                    if (name.Equals("explorer", StringComparison.OrdinalIgnoreCase) ||
+                        name.Equals("ApplicationFrameHost", StringComparison.OrdinalIgnoreCase) ||
+                        name.Equals("TextInputHost", StringComparison.OrdinalIgnoreCase) || !seen.Add(name)) continue;
+                    string path = Native.ProcessPath((uint)p.Id);
+                    list.Add(new PickEntry
+                    {
+                        Process = name,
+                        Path = path,
+                        Title = p.MainWindowTitle,
+                        Name = PickEntry.FriendlyName(path, name),
+                        Icon = IconHelper.ForExe(path),
+                    });
+                }
+                catch { }
+                finally { p.Dispose(); }
+            }
+            _all = list.OrderBy(e => e.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+            Filter();
+        }
+
+        void Filter()
+        {
+            string q = Search.Text.Trim();
+            var items = string.IsNullOrEmpty(q) ? _all : _all.Where(e =>
+                e.Name.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                e.Process.Contains(q, StringComparison.OrdinalIgnoreCase) ||
+                (e.Title ?? "").Contains(q, StringComparison.OrdinalIgnoreCase)).ToList();
+            List.ItemsSource = items;
+            Empty.Visibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        void Search_TextChanged(object s, TextChangedEventArgs e) => Filter();
+        void Refresh_Click(object s, RoutedEventArgs e) => Load();
+        void List_SelectionChanged(object s, SelectionChangedEventArgs e) => AddBtn.IsEnabled = List.SelectedItem != null;
+        void List_DoubleClick(object s, MouseButtonEventArgs e) { if (List.SelectedItem != null) Add_Click(s, e); }
+        void Cancel_Click(object s, RoutedEventArgs e) { DialogResult = false; }
+
+        void Add_Click(object s, RoutedEventArgs e)
+        {
+            if (List.SelectedItem is PickEntry p) { Result = p; DialogResult = true; }
+        }
+
+        void Browse_Click(object s, RoutedEventArgs e)
+        {
+            var dlg = new Microsoft.Win32.OpenFileDialog { Filter = "Programs (*.exe)|*.exe", Title = "Choose the game or app executable" };
+            if (dlg.ShowDialog(this) != true) return;
+            string proc = System.IO.Path.GetFileNameWithoutExtension(dlg.FileName);
+            Result = new PickEntry { Process = proc, Path = dlg.FileName, Name = PickEntry.FriendlyName(dlg.FileName, proc) };
+            DialogResult = true;
+        }
+    }
+}
