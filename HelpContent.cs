@@ -285,6 +285,9 @@ TurboKey is **free software**: you can redistribute it and/or modify it under th
 @license
 - Source code, releases, documentation and the full license: `github.com/jadekitten/TurboKey`
 - Bug reports, ideas and pull requests are welcome there (see CONTRIBUTING.md).
+## Say thanks
+TurboKey is free and always will be. If it helps you and you'd like to thank its author, you can buy **Sara Drew** a coffee on Ko-fi (`ko-fi.com/saradrew847`). It's entirely optional, and TurboKey works exactly the same either way.
+@donate
 ## Third-party components
 - **Nefarius.ViGEm.Client** (MIT, GPL-compatible) is built in for the virtual controller.
 - **ViGEmBus** (BSD-3-Clause), **HidHide** (MIT) and **DsHidMini** (BSD-3-Clause) by Nefarius are separate optional downloads with their own licenses. TurboKey can install them for you (Settings → Optional drivers) but does not include them.

@@ -143,6 +143,7 @@ namespace TurboKey
                 else if (l.StartsWith("$ ")) HelpBody.Children.Add(CodeBox(l.Substring(2)));
                 else if (l.StartsWith("! ")) HelpBody.Children.Add(TipBox(l.Substring(2)));
                 else if (l == "@license") HelpBody.Children.Add(LicenseBox());
+                else if (l == "@donate") HelpBody.Children.Add(DonateButton());
                 else { var p = Rich(l); p.Margin = new Thickness(0, 0, 0, 10); HelpBody.Children.Add(p); }
             }
         }
@@ -222,6 +223,15 @@ namespace TurboKey
             return border;
         }
 
+        static FrameworkElement DonateButton()
+        {
+            var btn = new Button { Content = "☕  Support TurboKey on Ko-fi", HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 2, 0, 10),
+                                   Padding = new Thickness(14, 8, 14, 8), ToolTip = "Opens ko-fi.com/saradrew847 in your web browser. Completely optional." };
+            btn.SetResourceReference(StyleProperty, "BtnBase");
+            btn.Click += (s, e) => Links.Open(Links.Donate);
+            return btn;
+        }
+
         /// <summary>The full GPL text (embedded from LICENSE), revealed on demand.</summary>
         static FrameworkElement LicenseBox()
         {
@@ -266,6 +276,8 @@ namespace TurboKey
             return border;
         }
         void RestartAdmin_Click(object s, RoutedEventArgs e) { _vm.SaveNow(); App.RestartElevated(); }
+
+        void Donate_Click(object s, RoutedEventArgs e) => Links.Open(Links.Donate);
 
         void Uninstall_Click(object s, RoutedEventArgs e)
         {

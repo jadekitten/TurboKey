@@ -28,6 +28,18 @@ using Microsoft.Win32;
 
 namespace TurboKey
 {
+    public static class Links
+    {
+        /// <summary>Optional tip jar for people who want to thank the author. Opened only when the user clicks.</summary>
+        public const string Donate = "https://ko-fi.com/saradrew847";
+        public const string Repo = "https://github.com/jadekitten/TurboKey";
+
+        public static void Open(string url)
+        {
+            try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true }); } catch { }
+        }
+    }
+
     public static class SettingsStore
     {
         public static string Folder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "TurboKey");

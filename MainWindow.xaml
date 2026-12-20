@@ -517,6 +517,26 @@
                             </Grid>
                         </Border>
 
+                        <!-- support -->
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,20,0">
+                                    <TextBlock Text="Enjoying TurboKey?" FontWeight="SemiBold" FontSize="14"/>
+                                    <TextBlock Style="{StaticResource Muted}" Margin="0,3,0,0">
+                                        TurboKey is free and always will be. If you'd like to say thanks to its author, Sara Drew, you can buy her a coffee on Ko-fi — completely optional.
+                                    </TextBlock>
+                                </StackPanel>
+                                <Button Grid.Column="1" Style="{StaticResource BtnBase}" Click="Donate_Click" VerticalAlignment="Center" Padding="14,8"
+                                        ToolTip="Opens ko-fi.com/saradrew847 in your web browser. Nothing is sent from TurboKey.">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xEB51;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Foreground="{DynamicResource Danger}"/>
+                                        <TextBlock Text="Support on Ko-fi" Margin="8,0,0,0"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </Border>
+
                         <!-- uninstall -->
                         <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                             <Grid>

@@ -1,6 +1,6 @@
 # TurboKey
 
-[![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-7C5CFF.svg)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/jadekitten/TurboKey?color=7C5CFF)](https://github.com/jadekitten/TurboKey/releases/latest)
+[![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-7C5CFF.svg)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/jadekitten/TurboKey?color=7C5CFF)](https://github.com/jadekitten/TurboKey/releases/latest) [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/saradrew847)
 
 **System-wide autofire / turbo for any key, mouse button or controller button — on Windows.**
 
@@ -37,6 +37,7 @@ Hold a key (or tap it once) and TurboKey presses it for you many times a second.
 - [Uninstalling](#uninstalling)
 - [Building from source](#building-from-source)
 - [Fair use](#fair-use)
+- [Support TurboKey](#support-turbokey)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -338,6 +339,10 @@ Add `--self-contained true` to produce an exe that doesn't need the .NET runtime
 ## Fair use
 
 Autofire can break the rules of online and competitive games. Check a game's rules before using TurboKey with it. You use TurboKey at your own risk.
+
+## Support TurboKey
+
+TurboKey is free and always will be. If it's useful to you and you'd like to say thanks, you can [buy Sara a coffee on Ko-fi](https://ko-fi.com/saradrew847) ☕ — completely optional. It's also in the app: **Settings → Support on Ko-fi** or **Help → About & license**.
 
 ## Contributing
 
