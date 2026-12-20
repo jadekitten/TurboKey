@@ -20,6 +20,7 @@ How TurboKey works inside, for anyone changing or reviewing the code. User docum
 | `TurboEngine.cs` | The engine: hooks, scope (foreground app → active profile), controller polling, pulse generation, output. |
 | `VirtualPad.cs` | Thin wrapper over the ViGEm client. |
 | `HidHide.cs` | Turns HidHide cloaking on/off through `HidHideCLI.exe`. |
+| `UninstallWindow.xaml(.cs)` | The uninstaller: start-up entries, HidHide, optional driver removal, settings and exe. |
 | `Drivers.cs` | Detects the optional drivers and installs them through winget after the user confirms. |
 | `Autostart.cs` | Start with Windows via the HKCU Run key (+ Task Manager "disabled" detection). |
 | `AdminAutostart.cs` | Start elevated via a Task Scheduler task (created by an elevated copy of TurboKey). |
@@ -69,6 +70,11 @@ When enabled, the engine creates a ViGEm Xbox 360 target, waits until Windows as
 - **Install:** only after a Yes/No confirmation that names the package, publisher and license. Runs `winget install --id <id> --exact --source winget --silent --accept-package-agreements --accept-source-agreements --disable-interactivity` hidden, with a 15-minute limit; winget raises its own UAC prompt for the installer. Success is judged by re-detecting, not by the exit code alone; `0x8A15002B` means winget thinks it is already installed.
 - If `winget` can't be started, the user is pointed to the project page instead.
 - TurboKey itself still opens no network connections; winget does the download.
+- Every successful Install adds the winget id to `AppSettings.InstalledDrivers`. Only those (and only if still detected) are offered by the uninstaller.
+
+## Uninstall
+
+`UninstallWindow` (Settings → Uninstall…): removes the Run value, the admin task (elevated helper, so a UAC prompt), turns HidHide cloaking off and runs `HidHideCLI --app-unreg "<exe>"`, runs `winget uninstall --id <id> --exact --source winget --silent` for each ticked driver, deletes `%APPDATA%\TurboKey` (after setting `SettingsStore.Frozen` so exit doesn't recreate it), and starts a hidden PowerShell that waits for TurboKey's PID to exit and deletes the exe.
 ## Start with Windows
 
 - Normal: `HKCU\…\Run\TurboKey = "<exe>" --autostart`. `StartupApproved\Run` (Task Manager) is honoured. `--autostart` starts in the tray and quietly exits if another instance runs.

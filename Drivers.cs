@@ -101,6 +101,21 @@ namespace TurboKey
         }
     }
 
+    public static class DriverUninstall
+    {
+        /// <summary>Runs winget uninstall. Success = the driver is no longer detected (or winget reported success).</summary>
+        public static (bool ok, string message) Run(DriverItem d)
+        {
+            var (started, exit, output) = Drivers.RunWinget(
+                $"uninstall --id {d.WingetId} --exact --source winget --silent --accept-source-agreements --disable-interactivity");
+            d.Refresh();
+            if (!started) return (false, $"{d.Name}: not removed — Windows Package Manager (winget) isn't available. Remove it from Windows Settings → Apps.");
+            if (!d.Installed) return (true, $"{d.Name}: removed.");
+            if (exit == 0) return (true, $"{d.Name}: removed — restart Windows to finish.");
+            return (false, $"{d.Name}: not removed (winget code 0x{exit:X8}; the administrator prompt may have been declined). Remove it from Windows Settings → Apps.");
+        }
+    }
+
     public static class Drivers
     {
         static bool ServiceExists(string name)

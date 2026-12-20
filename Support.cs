@@ -50,11 +50,16 @@ namespace TurboKey
             if (glob == null) s.Profiles.Insert(0, new AppProfile { Name = "Global" });
             else if (s.Profiles.IndexOf(glob) != 0) s.Profiles.Move(s.Profiles.IndexOf(glob), 0);
             s.MasterHotkey ??= new InputRef(InputKind.Key, 0x13);
+            s.InstalledDrivers ??= new System.Collections.Generic.List<string>();
             return s;
         }
 
+        /// <summary>Set while uninstalling: nothing may write settings.json again (it would recreate the folder).</summary>
+        public static bool Frozen { get; set; }
+
         public static void Save(AppSettings s)
         {
+            if (Frozen) return;
             try
             {
                 Directory.CreateDirectory(Folder);

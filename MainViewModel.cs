@@ -172,9 +172,11 @@ namespace TurboKey
         }
 
         /// <summary>Called after an Install finishes, so the virtual pad and hiding pick up the new driver.</summary>
-        public void DriverInstalled(DriverItem d)
+        public void DriverInstalled(DriverItem d, bool ok)
         {
             RefreshDrivers();
+            // Remember that TurboKey put it there, so "Uninstall TurboKey" can offer to take it away again.
+            if ((ok || d.Installed) && !Settings.InstalledDrivers.Contains(d.WingetId)) { Settings.InstalledDrivers.Add(d.WingetId); SaveNow(); }
             if (d.WingetId == "Nefarius.HidHide" && TurboKey.HidHide.Installed) ApplyHiding();
         }
         string _hideStatus = "";

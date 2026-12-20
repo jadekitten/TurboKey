@@ -29,6 +29,23 @@ namespace TurboKey
         /// <summary>Last state we set: null = never touched (so exit doesn't change anything).</summary>
         public static bool? State { get; private set; }
 
+        /// <summary>Removes TurboKey from HidHide's list of apps allowed to see hidden devices (used when uninstalling).</summary>
+        public static bool Unregister(string exePath) => Run($"--app-unreg \"{exePath}\"");
+
+        static bool Run(string args, int timeoutMs = 4000)
+        {
+            if (!Installed) return false;
+            lock (Gate)
+            {
+                try
+                {
+                    using var p = Process.Start(new ProcessStartInfo(Cli, args) { CreateNoWindow = true, UseShellExecute = false, RedirectStandardOutput = true, RedirectStandardError = true });
+                    return p != null && p.WaitForExit(timeoutMs) && p.ExitCode == 0;
+                }
+                catch { return false; }
+            }
+        }
+
         public static bool SetCloak(bool on, int timeoutMs = 4000)
         {
             if (!Installed) return false;

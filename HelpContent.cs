@@ -290,7 +290,12 @@ TurboKey is **free software**: you can redistribute it and/or modify it under th
 - **ViGEmBus** (BSD-3-Clause), **HidHide** (MIT) and **DsHidMini** (BSD-3-Clause) by Nefarius are separate optional downloads with their own licenses. TurboKey can install them for you (Settings → Optional drivers) but does not include them.
 " },
             new HelpTopic { Id = "remove", Title = "Uninstalling", Glyph = "\uE74D", Body = @"
-TurboKey is a single program file; it installs nothing. To remove it completely:
+TurboKey is a single program file with no installer. To remove it, open **Settings → Uninstall TurboKey → Uninstall…**. The window lists what will happen, and nothing is removed until you click **Uninstall**:
+- **Always:** the Start-with-Windows entry and the administrator start-up task (Windows may ask for permission), HidHide hiding turned off, and TurboKey removed from HidHide's allowed apps.
+- **Your choice (on by default):** delete your settings and profiles (**%APPDATA%\TurboKey**), and delete **TurboKey.exe** once TurboKey closes.
+- **Drivers TurboKey installed:** if you used **Install** in Settings → Optional drivers, each of those drivers is offered with its own switch, **off** by default because other apps (DS4Windows, Steam Input…) may use them. Switch one on to remove it with Windows Package Manager; Windows asks for permission and may need a restart.
+! Drivers you installed yourself (not with TurboKey's Install button) are never offered. Remove them from Windows **Settings → Apps** if you want.
+## Removing it by hand
 1. In **Settings**, turn off **Start TurboKey when Windows starts** (this also removes the administrator task).
 2. Right-click the tray icon → **Exit** (this also turns HidHide hiding off).
 3. Delete TurboKey.exe and the folder **%APPDATA%\TurboKey**.

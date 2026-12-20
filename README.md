@@ -300,6 +300,14 @@ Settings are saved automatically, a moment after each change, to:
 
 ## Uninstalling
 
+Open **Settings → Uninstall TurboKey → Uninstall…**. Nothing is removed until you confirm:
+
+- **Always removed:** the Start-with-Windows entry and administrator start-up task, HidHide hiding (turned off) and TurboKey's entry in HidHide's allowed apps.
+- **On by default:** delete your settings (`%APPDATA%\TurboKey`) and delete `TurboKey.exe` once TurboKey closes.
+- **Drivers TurboKey installed:** any driver installed with TurboKey's own **Install** button is offered for removal, unticked by default since other apps may use it. Ticked drivers are removed with `winget uninstall`; Windows asks for permission. Drivers you installed yourself are never offered.
+
+To remove TurboKey by hand instead:
+
 1. In Settings, turn off **Start TurboKey when Windows starts** (also removes the administrator task).
 2. Tray icon → **Exit** (also turns HidHide hiding off).
 3. Delete `TurboKey.exe` and `%APPDATA%\TurboKey`.

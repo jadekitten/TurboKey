@@ -38,7 +38,7 @@ namespace TurboKey
             if (MessageBox.Show(this, d.ConfirmText, "TurboKey — install " + d.Name, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No)
                 != MessageBoxResult.Yes) return;
             var (ok, message) = await d.InstallAsync();
-            _vm.DriverInstalled(d);
+            _vm.DriverInstalled(d, ok);
             MessageBox.Show(this, message, "TurboKey — " + d.Name, MessageBoxButton.OK, ok ? MessageBoxImage.Information : MessageBoxImage.Warning);
         }
 
@@ -266,6 +266,13 @@ namespace TurboKey
             return border;
         }
         void RestartAdmin_Click(object s, RoutedEventArgs e) { _vm.SaveNow(); App.RestartElevated(); }
+
+        void Uninstall_Click(object s, RoutedEventArgs e)
+        {
+            var w = new UninstallWindow(_vm) { Owner = this };
+            w.ShowDialog();
+            if (w.Finished) App.ExitApp();
+        }
         void OpenFolder_Click(object s, RoutedEventArgs e)
         {
             System.IO.Directory.CreateDirectory(SettingsStore.Folder);

@@ -517,6 +517,27 @@
                             </Grid>
                         </Border>
 
+                        <!-- uninstall -->
+                        <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,20,0">
+                                    <TextBlock Text="Uninstall TurboKey" FontWeight="SemiBold" FontSize="14"/>
+                                    <TextBlock Style="{StaticResource Muted}" Margin="0,3,0,0">
+                                        Removes start-up entries, HidHide settings, your settings and the program file — and offers to remove any drivers TurboKey installed.
+                                        You choose what goes before anything is removed.
+                                    </TextBlock>
+                                </StackPanel>
+                                <Button Grid.Column="1" Style="{StaticResource BtnBase}" Click="Uninstall_Click" VerticalAlignment="Center" Padding="14,8"
+                                        ToolTip="Open the uninstall window. Nothing is removed until you confirm there.">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE74D;" FontFamily="{StaticResource Icons}" VerticalAlignment="Center" Foreground="{DynamicResource Danger}"/>
+                                        <TextBlock Text="Uninstall…" Margin="8,0,0,0"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+                        </Border>
+
                         <TextBlock Style="{StaticResource Muted}" FontSize="12" Margin="2,6,0,0">
                             <Run Text="Settings are saved automatically to"/>
                             <Hyperlink Click="OpenFolder_Click" Foreground="{DynamicResource Accent}"><Run Text="{Binding SettingsPath, Mode=OneWay}"/></Hyperlink>

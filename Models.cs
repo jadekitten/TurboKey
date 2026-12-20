@@ -272,6 +272,9 @@ namespace TurboKey
         public bool CloseToTray { get; set; } = true;
         public bool StartMinimized { get; set; }
         public bool AutostartAsAdmin { get; set; }
+
+        /// <summary>winget ids of drivers that TurboKey's own Install button installed, so uninstalling TurboKey can offer to remove them.</summary>
+        public System.Collections.Generic.List<string> InstalledDrivers { get; set; } = new System.Collections.Generic.List<string>();
     }
 
     public static class InputNames
