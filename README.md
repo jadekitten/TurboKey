@@ -1,3 +1,10 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/able-ware-logo-dark.svg">
+    <img src="docs/brand/able-ware-logo.svg" alt="Able-Ware" height="56">
+  </picture>
+</p>
+
 # TurboKey
 
 [![License: GPL v3](https://img.shields.io/badge/license-GPL--3.0-7C5CFF.svg)](LICENSE) [![Latest release](https://img.shields.io/github/v/release/jadekitten/TurboKey?color=7C5CFF)](https://github.com/jadekitten/TurboKey/releases/latest) [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-support-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/saradrew847)
@@ -379,3 +386,5 @@ Third-party components:
 ## Author
 
 TurboKey is created and maintained by **Sara Drew** ([@jadekitten](https://github.com/jadekitten)).
+
+TurboKey is an **Able-Ware** product — Sara's line of accessible software. Also from Able-Ware: [KeyGrip](https://github.com/jadekitten/keygrip), which turns keyboard keys into an Xbox 360 controller. The Able-Ware logo and brand files are in [docs/brand](docs/brand); the wheelchair figure is the International Symbol of Access, redrawn for this logo.

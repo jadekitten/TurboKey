@@ -103,7 +103,7 @@ namespace TurboKey
             {
                 _helpReady = true;
                 var v = typeof(MainWindow).Assembly.GetName().Version;
-                HelpVersion.Text = $"TurboKey {v.Major}.{v.Minor}.{v.Build} by Sara Drew (jadekitten) · Free software under the GPL-3.0, with no warranty (see About & license) · Hover over anything in TurboKey for a tooltip that explains it. Press F1 to come back here.";
+                HelpVersion.Text = $"TurboKey {v.Major}.{v.Minor}.{v.Build}, an Able-Ware product by Sara Drew (jadekitten) · Free software under the GPL-3.0, with no warranty (see About & license) · Hover over anything in TurboKey for a tooltip that explains it. Press F1 to come back here.";
                 HelpTopics.ItemsSource = HelpContent.Topics;
             }
             _vm.ShowHelp = true;
@@ -144,6 +144,7 @@ namespace TurboKey
                 else if (l.StartsWith("! ")) HelpBody.Children.Add(TipBox(l.Substring(2)));
                 else if (l == "@license") HelpBody.Children.Add(LicenseBox());
                 else if (l == "@donate") HelpBody.Children.Add(DonateButton());
+                else if (l == "@brand") HelpBody.Children.Add(BrandLogo());
                 else { var p = Rich(l); p.Margin = new Thickness(0, 0, 0, 10); HelpBody.Children.Add(p); }
             }
         }
@@ -221,6 +222,21 @@ namespace TurboKey
             g.Children.Add(tb); g.Children.Add(copy);
             border.Child = g;
             return border;
+        }
+
+        /// <summary>The Able-Ware logo, in the variant that suits the current theme.</summary>
+        static FrameworkElement BrandLogo()
+        {
+            string file = Theme.IsDark ? "able-ware-logo-dark-128.png" : "able-ware-logo-128.png";
+            var img = new Image
+            {
+                Source = new System.Windows.Media.Imaging.BitmapImage(new Uri("pack://application:,,,/Assets/" + file)),
+                Height = 64, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 2, 0, 12),
+                ToolTip = "Able-Ware: accessible software by Sara Drew",
+            };
+            RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
+            System.Windows.Automation.AutomationProperties.SetName(img, "Able-Ware logo");
+            return img;
         }
 
         static FrameworkElement DonateButton()

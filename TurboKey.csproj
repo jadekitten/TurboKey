@@ -13,12 +13,14 @@
     <Version>1.2.0</Version>
     <Product>TurboKey</Product>
     <Authors>Sara Drew (jadekitten)</Authors>
-    <Company>Sara Drew (jadekitten)</Company>
+    <Company>Able-Ware</Company>
     <Copyright>© 2026 Sara Drew (jadekitten). Licensed under GPL-3.0-or-later.</Copyright>
     <Description>System-wide autofire / turbo for keys, mouse buttons and controllers</Description>
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Able-Ware brand images (title bar, Help → About & license) -->
+    <Resource Include="Assets\*.png" />
     <!-- Full license text, shown in Help → About & license -->
     <EmbeddedResource Include="LICENSE" LogicalName="TurboKey.LICENSE" />
   </ItemGroup>
