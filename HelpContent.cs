@@ -263,6 +263,9 @@ $ & ""C:\Program Files\Nefarius Software Solutions\HidHide\x64\HidHideCLI.exe"" 
 Check Task Manager’s **Startup** tab (it may be disabled there), and whether TurboKey.exe was moved — switch the option off and on again.
 ## “TurboKey is already running”
 It’s in the tray (click the ^ arrow next to the clock). Right-click the lightning bolt → Exit to quit it.
+## Still stuck?
+Email **support@able-ware.com**. Say which game, which keys or buttons, and what you expected to happen. Bug reports are also welcome on GitHub (`github.com/jadekitten/TurboKey/issues`).
+@email
 " },
 
             new HelpTopic { Id = "tips", Title = "Shortcuts & tips", Glyph = "\uE82F", Body = @"
@@ -288,6 +291,8 @@ TurboKey is **free software**: you can redistribute it and/or modify it under th
 @license
 - Source code, releases, documentation and the full license: `github.com/jadekitten/TurboKey`
 - Bug reports, ideas and pull requests are welcome there (see CONTRIBUTING.md).
+- Questions or problems: email **support@able-ware.com**.
+@email
 ## Say thanks
 TurboKey is free and always will be. If it helps you and you'd like to thank its author, you can buy **Sara Drew** a coffee on Ko-fi (`ko-fi.com/saradrew847`). It's entirely optional, and TurboKey works exactly the same either way.
 @donate

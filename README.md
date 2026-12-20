@@ -11,7 +11,7 @@
 
 **System-wide autofire / turbo for any key, mouse button or controller button — on Windows.**
 
-**By Sara Drew ([jadekitten](https://github.com/jadekitten)).**
+**By Sara Drew ([jadekitten](https://github.com/jadekitten)).** Questions and help: [support@able-ware.com](mailto:support@able-ware.com).
 
 Hold a key (or tap it once) and TurboKey presses it for you many times a second. It works in fullscreen and windowed games and apps, can be limited to the games you choose, supports Xbox, PlayStation and DirectInput controllers, lets any number of turbo keys fire at once, and comes in dark and light themes.
 
@@ -305,6 +305,8 @@ Settings are saved automatically, a moment after each change, to:
 | Controller vanished from games | TurboKey was force-closed while hiding was on. Open/close TurboKey, or run the `--cloak-off` command above. |
 | Didn't start with Windows | Check Task Manager's **Startup** tab; if the exe moved, switch the option off and on. |
 | "TurboKey is already running" | It's in the tray (the ^ by the clock). Right-click the lightning bolt → Exit. |
+
+**Still stuck?** Email [support@able-ware.com](mailto:support@able-ware.com) (say which game, which keys or buttons, and what you expected) or [open an issue](https://github.com/jadekitten/TurboKey/issues). In the app: **Help → Troubleshooting → Email support**.
 
 ## Uninstalling
 

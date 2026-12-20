@@ -146,6 +146,7 @@ namespace TurboKey
                 else if (l == "@donate") HelpBody.Children.Add(DonateButton());
                 else if (l == "@brand") HelpBody.Children.Add(BrandLogo());
                 else if (l == "@website") HelpBody.Children.Add(WebsiteButton());
+                else if (l == "@email") HelpBody.Children.Add(EmailButton());
                 else { var p = Rich(l); p.Margin = new Thickness(0, 0, 0, 10); HelpBody.Children.Add(p); }
             }
         }
@@ -238,6 +239,16 @@ namespace TurboKey
             RenderOptions.SetBitmapScalingMode(img, BitmapScalingMode.HighQuality);
             System.Windows.Automation.AutomationProperties.SetName(img, "Able-Ware logo");
             return img;
+        }
+
+        static FrameworkElement EmailButton()
+        {
+            var v = typeof(MainWindow).Assembly.GetName().Version;
+            var btn = new Button { Content = "Email " + Links.SupportEmail, HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 2, 0, 10),
+                                   Padding = new Thickness(14, 8, 14, 8), ToolTip = "Starts a new email to Able-Ware support in your email app." };
+            btn.SetResourceReference(StyleProperty, "BtnBase");
+            btn.Click += (s, e) => Links.Open($"mailto:{Links.SupportEmail}?subject=TurboKey%20{v.Major}.{v.Minor}.{v.Build}");
+            return btn;
         }
 
         static FrameworkElement WebsiteButton()

@@ -34,6 +34,7 @@ namespace TurboKey
         public const string Donate = "https://ko-fi.com/saradrew847";
         public const string Repo = "https://github.com/jadekitten/TurboKey";
         public const string Website = "https://able-ware.com";
+        public const string SupportEmail = "support@able-ware.com";
 
         public static void Open(string url)
         {
