@@ -2,6 +2,8 @@
 
 **System-wide autofire / turbo for any key, mouse button or controller button — on Windows.**
 
+**By Sara Drew ([jadekitten](https://github.com/jadekitten)).**
+
 Hold a key (or tap it once) and TurboKey presses it for you many times a second. It works in fullscreen and windowed games and apps, can be limited to the games you choose, supports Xbox, PlayStation and DirectInput controllers, lets any number of turbo keys fire at once, and comes in dark and light themes.
 
 ![TurboKey main window](docs/images/main-dark.png)
@@ -318,3 +320,7 @@ Add `--self-contained true` to produce an exe that doesn't need the .NET runtime
 ## Fair use
 
 Autofire can break the rules of online and competitive games. Check a game's rules before using TurboKey with it. You use TurboKey at your own risk.
+
+## Author
+
+TurboKey is created and maintained by **Sara Drew** ([@jadekitten](https://github.com/jadekitten)).

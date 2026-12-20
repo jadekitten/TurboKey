@@ -12,6 +12,9 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>1.1.0</Version>
     <Product>TurboKey</Product>
+    <Authors>Sara Drew (jadekitten)</Authors>
+    <Company>Sara Drew (jadekitten)</Company>
+    <Copyright>© 2026 Sara Drew (jadekitten)</Copyright>
     <Description>System-wide autofire / turbo for keys, mouse buttons and controllers</Description>
   </PropertyGroup>
 
