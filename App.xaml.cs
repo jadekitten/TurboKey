@@ -62,11 +62,16 @@ namespace TurboKey
             _vm = new MainViewModel(settings, _engine);
             _vm.ApplyHiding(); // re-hide the real controller now that TurboKey is open
 
-            // Whatever way TurboKey goes away, give the real controller back to games.
-            AppDomain.CurrentDomain.UnhandledException += (s, a) => Unhide();
-            AppDomain.CurrentDomain.ProcessExit += (s, a) => Unhide();
-            DispatcherUnhandledException += (s, a) => Unhide();
-            SessionEnding += (s, a) => Unhide();
+            // Whatever way TurboKey goes away, give the real controller back to games, and take the icon out of the
+            // tray so none is left behind.
+            AppDomain.CurrentDomain.UnhandledException += (s, a) => { Unhide(); try { Dispatcher.Invoke(RemoveTray); } catch { } };
+            AppDomain.CurrentDomain.ProcessExit += (s, a) =>
+            {
+                Unhide();
+                try { if (!Dispatcher.HasShutdownStarted) Dispatcher.Invoke(RemoveTray); } catch { }
+            };
+            DispatcherUnhandledException += (s, a) => { Unhide(); RemoveTray(); };
+            SessionEnding += (s, a) => { Unhide(); RemoveTray(); };
 
             Microsoft.Win32.SystemEvents.UserPreferenceChanged += (s, a) =>
             {
@@ -147,12 +152,25 @@ namespace TurboKey
             if (HidHide.State == true) HidHide.SetCloak(false);
         }
 
+        /// <summary>
+        /// Takes the icon out of the tray. Windows leaves an icon behind (until the mouse passes over it) if the app
+        /// that made it ends without doing this, so it's called on every way out: Exit, signing out or shutting down,
+        /// and a crash.
+        /// </summary>
+        void RemoveTray()
+        {
+            var t = _tray;
+            _tray = null;
+            if (t == null) return;
+            try { t.Visible = false; t.Dispose(); } catch { }
+        }
+
         protected override void OnExit(ExitEventArgs e)
         {
             Unhide();
             try { _vm?.SaveNow(); } catch { }
             _engine?.Dispose();
-            if (_tray != null) { _tray.Visible = false; _tray.Dispose(); }
+            RemoveTray();
             try { _mutex?.ReleaseMutex(); } catch { }
             base.OnExit(e);
         }
